@@ -41,5 +41,6 @@ def cast_integer(format, value, **options):
 
 
 # Internal
-_RE_BARE_NUMBER = re.compile(r'((^\D*)|(\D*$))')
+# Keep a leading sign and decimal point attached to the first digit.
+_RE_BARE_NUMBER = re.compile(r'^(?:(?![+-]?\.?\d)\D)+|\D+$')
 _DEFAULT_BARE_NUMBER = True
